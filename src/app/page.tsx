@@ -1,4 +1,15 @@
+
 import Link from "next/link";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "NUELLY | Full-Stack Web Developer",
+  description:
+    "I'm Sunday Emmanuel Emmanuel, a Full-Stack Web Developer building modern, responsive websites and digital experiences with Next.js, React and modern web technologies.",
+  alternates: {
+    canonical: "/",
+  },
+};
 
 const services = [
   {
@@ -100,7 +111,7 @@ const socialLinks = [
   },
   {
     label: "X",
-    href: "https://x.com/BeyondLimilk8",
+    href: "https://x.com/Nuelly6rr",
     Icon: XIcon,
   },
   {

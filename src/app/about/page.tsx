@@ -1,4 +1,15 @@
+
 import Link from "next/link";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "About Me | NUELLY — Full-Stack Web Developer",
+  description:
+    "Learn about Sunday Emmanuel Emmanuel's journey into web development, creative thinking, technical growth and ambition to build meaningful digital experiences.",
+  alternates: {
+    canonical: "/about",
+  },
+};
 
 const journey = [
   {

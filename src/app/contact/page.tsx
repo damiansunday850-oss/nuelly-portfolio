@@ -1,6 +1,17 @@
+
 import ContactForm from "@/components/ContactForm";
 import Link from "next/link";
+import type { Metadata } from "next";
 import "./contact.css";
+
+export const metadata: Metadata = {
+  title: "Contact | NUELLY — Let's Build Something Meaningful",
+  description:
+    "Get in touch with Sunday Emmanuel Emmanuel (NUELLY) for website development, business websites, digital projects and collaboration opportunities.",
+  alternates: {
+    canonical: "/contact",
+  },
+};
 
 const socials = [
   {

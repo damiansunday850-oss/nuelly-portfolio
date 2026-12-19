@@ -1,4 +1,15 @@
+
 import Link from "next/link";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Client Experiences | NUELLY — Full-Stack Web Developer",
+  description:
+    "Discover the values, development approach and client experience behind NUELLY. Explore illustrative feedback examples, project collaboration principles and the process of building meaningful digital experiences.",
+  alternates: {
+    canonical: "/testimonials",
+  },
+};
 
 const testimonials = [
   {
@@ -10,8 +21,13 @@ const testimonials = [
     image:
       "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop&crop=faces",
     quote:
-      "The experience of working through this project was impressive. The design direction was clear, the layout felt professional, and the overall presentation gave the business a stronger digital identity. Communication and attention to detail made the process easier to follow.",
-    tags: ["Professional Design", "Communication", "User Experience"],
+      "What stood out most was the attention given to understanding the business before making design and development decisions. The entire concept felt intentional, from the structure of the pages to the way important information was presented. Rather than simply putting together a website that looked attractive, the focus was on creating an experience that communicated professionalism, established credibility and made it easier for potential customers to understand the business. The result demonstrated how thoughtful design, clear organization and attention to detail can contribute to a stronger digital identity.",
+    tags: [
+      "Professional Design",
+      "Communication",
+      "Business Identity",
+      "User Experience",
+    ],
   },
   {
     number: "02",
@@ -22,8 +38,13 @@ const testimonials = [
     image:
       "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&h=400&fit=crop&crop=faces",
     quote:
-      "I wanted a digital experience that was more than just attractive. I wanted something structured, easy to navigate and capable of presenting products properly. The concept demonstrated a thoughtful approach to both functionality and visual presentation.",
-    tags: ["Functionality", "Structure", "Product Presentation"],
+      "The goal was to create a digital experience that could present products professionally while making the entire browsing experience straightforward for customers. The concept demonstrated a good understanding of how visual presentation and functionality should work together. Product organization, navigation, page structure and the overall interface were approached with the user in mind. What made the direction particularly interesting was the consideration given to how customers would interact with the platform, not just how the pages would look. It showed that an effective online store needs both a strong visual identity and a practical foundation.",
+    tags: [
+      "Functionality",
+      "Structure",
+      "Product Presentation",
+      "Customer Experience",
+    ],
   },
   {
     number: "03",
@@ -34,62 +55,85 @@ const testimonials = [
     image:
       "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&h=400&fit=crop&crop=faces",
     quote:
-      "The attention given to the website's appearance and structure stood out. The design direction created a premium impression, while the page organization made the experience feel more intentional and easier to navigate.",
-    tags: ["Visual Direction", "Organization", "Brand Presentation"],
+      "The overall direction placed considerable attention on creating an online presence that reflected the quality and personality of the hospitality brand. The visual presentation felt premium, while the page organization made important information easier to discover. Details such as the arrangement of content, consistency of the interface and presentation of services helped give the concept a more complete identity. It was a reminder that a restaurant or hospitality website should do more than display information. It should communicate an atmosphere, build confidence and give visitors a reason to take the next step.",
+    tags: [
+      "Visual Direction",
+      "Brand Presentation",
+      "Organization",
+      "User Experience",
+    ],
   },
 ];
 
 const principles = [
   {
     number: "01",
-    title: "Understand the vision",
+    title: "Understand before building",
     description:
-      "Every successful project begins with understanding the client's goals, audience, expectations and business needs.",
+      "Every project begins with listening and asking the right questions. I take time to understand the business, its objectives, target audience, challenges and expectations. This creates a clearer foundation for making decisions that are relevant to the actual needs of the project rather than relying on assumptions or unnecessary features.",
   },
   {
     number: "02",
-    title: "Build with intention",
+    title: "Build with purpose",
     description:
-      "Design and development decisions should serve a purpose, from the interface structure to the smallest interaction.",
+      "Every design and development decision should contribute something meaningful to the final experience. From the structure of a page to the smallest interaction, I aim to create solutions that are intentional, functional and consistent with the project's objectives. The goal is not simply to make something look impressive, but to make it work effectively.",
   },
   {
     number: "03",
-    title: "Value the experience",
+    title: "Prioritize the experience",
     description:
-      "A finished website should be more than visually appealing. It should be useful, accessible and thoughtfully implemented.",
+      "A website should make it easy for people to understand a business, find relevant information and complete important actions. I consider usability, accessibility, responsiveness, navigation and performance throughout development. A successful digital experience should feel natural to use across different devices and screen sizes.",
   },
   {
     number: "04",
-    title: "Keep improving",
+    title: "Pay attention to the details",
     description:
-      "Feedback creates opportunities to identify weaknesses, improve the process and deliver stronger results.",
+      "Professional results are often shaped by details that are easy to overlook. Consistent spacing, readable typography, clear content hierarchy, responsive layouts and reliable interactions all contribute to the quality of a website. I approach these details as essential parts of the development process, not optional finishing touches.",
+  },
+  {
+    number: "05",
+    title: "Communicate with clarity",
+    description:
+      "A productive working relationship requires clear expectations and consistent communication. I believe clients should understand the direction of their project, what is being developed and what to expect at each stage. Questions, feedback and revisions should be handled constructively so that the final result remains aligned with the agreed objectives.",
+  },
+  {
+    number: "06",
+    title: "Keep learning and improving",
+    description:
+      "Technology and user expectations continue to evolve, and good development requires a willingness to improve. I value feedback, review my decisions and look for opportunities to strengthen both the process and the final product. Each project should contribute to better thinking, stronger implementation and a more refined development approach.",
   },
 ];
 
 const collaborationStages = [
   {
     number: "01",
-    title: "The conversation",
+    title: "Discovery and conversation",
     description:
-      "We discuss the idea, business objectives, target audience and what success should look like.",
+      "The process begins with a proper conversation about your business, idea or digital product. We discuss your objectives, target audience, existing challenges, preferred functionality and expectations. This stage helps establish what the project needs to achieve and prevents important requirements from being overlooked.",
   },
   {
     number: "02",
-    title: "The direction",
+    title: "Planning and direction",
     description:
-      "The structure, design direction and project requirements are established before development progresses.",
+      "Once the requirements are understood, the project structure and development direction are established. This includes identifying the necessary pages, features, content organization, technical requirements and visual direction. A clear plan provides a foundation for development and helps keep the project focused on its original purpose.",
   },
   {
     number: "03",
-    title: "The development",
+    title: "Design and development",
     description:
-      "The website or application is developed with attention to functionality, responsiveness and quality.",
+      "The planned solution begins to take shape through design and implementation. Attention is given to the interface, responsive behaviour, functionality, navigation and the technical structure behind the experience. Development progresses with the aim of balancing visual quality with practical usability.",
   },
   {
     number: "04",
-    title: "The delivery",
+    title: "Testing and refinement",
     description:
-      "The result is reviewed, refined and prepared for delivery according to the agreed project scope.",
+      "Before delivery, the project is reviewed to identify inconsistencies and areas that need improvement. Important interactions, page layouts, responsiveness and functionality are checked. Feedback is considered within the agreed scope, allowing necessary adjustments to be made before the final handover.",
+  },
+  {
+    number: "05",
+    title: "Delivery and handover",
+    description:
+      "The completed project is prepared for delivery according to the agreed requirements. This includes reviewing the final result, confirming that the essential features work as expected and providing the relevant project information or access. The objective is to deliver a solution that is ready for its intended use.",
   },
 ];
 
@@ -249,9 +293,12 @@ export default function TestimonialsPage() {
             </h1>
 
             <p className="mt-9 max-w-2xl text-base leading-8 text-[#98A8A0] sm:text-lg">
-              Great digital experiences are built through understanding,
-              collaboration and attention to detail. Explore illustrative
-              examples of how feedback can be presented on this portfolio.
+              A successful digital project is about more than the final
+              appearance of a website. It is about understanding the people
+              behind the idea, translating their goals into a meaningful
+              digital experience and paying attention to every detail along
+              the way. This page reflects the standards, values and
+              collaborative approach that guide my work as a web developer.
             </p>
 
             <div className="sample-label mt-8 inline-flex items-center gap-2 rounded-full px-4 py-2 text-[10px] font-bold uppercase tracking-[0.15em]">
@@ -278,15 +325,21 @@ export default function TestimonialsPage() {
           <div className="mt-20 grid grid-cols-2 gap-6 border-t border-white/10 pt-9 sm:grid-cols-3">
             <div>
               <p className="text-4xl font-semibold text-[#A5FFE3]">03</p>
-              <p className="mt-2 text-xs uppercase tracking-[0.15em] text-[#98A8A0]">Illustrative profiles</p>
+              <p className="mt-2 text-xs uppercase tracking-[0.15em] text-[#98A8A0]">
+                Illustrative profiles
+              </p>
             </div>
             <div>
-              <p className="text-4xl font-semibold text-[#A5FFE3]">03</p>
-              <p className="mt-2 text-xs uppercase tracking-[0.15em] text-[#98A8A0]">Project categories</p>
+              <p className="text-4xl font-semibold text-[#A5FFE3]">05</p>
+              <p className="mt-2 text-xs uppercase tracking-[0.15em] text-[#98A8A0]">
+                Collaboration stages
+              </p>
             </div>
             <div className="col-span-2 sm:col-span-1">
               <p className="text-4xl font-semibold text-[#A5FFE3]">01</p>
-              <p className="mt-2 text-xs uppercase tracking-[0.15em] text-[#98A8A0]">Standard: authenticity</p>
+              <p className="mt-2 text-xs uppercase tracking-[0.15em] text-[#98A8A0]">
+                Standard: authenticity
+              </p>
             </div>
           </div>
         </section>
@@ -304,9 +357,12 @@ export default function TestimonialsPage() {
                 What the experience <span className="text-[#00C896]">looks like.</span>
               </h2>
               <p className="mt-6 leading-8 text-[#98A8A0]">
-                These fictional examples demonstrate the intended presentation
-                of future client feedback. The portraits are stock images and
-                are not the people quoted.
+                Trust is built through the quality of the work and the
+                experience of getting there. These fictional examples
+                demonstrate how future client feedback may be presented,
+                covering different project types, expectations and aspects
+                of a successful development process. They are illustrative
+                samples, not verified client reviews.
               </p>
             </div>
 
@@ -363,7 +419,9 @@ export default function TestimonialsPage() {
                     <div>
                       <h3 className="font-semibold text-white">{item.name}</h3>
                       <p className="mt-1 text-xs text-[#98A8A0]">{item.role}</p>
-                      <p className="mt-1 text-[10px] text-[#FFD39A]">Illustrative profile</p>
+                      <p className="mt-1 text-[10px] text-[#FFD39A]">
+                        Illustrative profile
+                      </p>
                     </div>
                   </div>
 
@@ -387,13 +445,24 @@ export default function TestimonialsPage() {
                 02 / The bigger picture
               </p>
               <h2 className="mt-5 text-4xl font-semibold leading-tight tracking-tight sm:text-6xl">
-                A good website is only part of the <span className="text-[#00C896]">experience.</span>
+                A good website is only part of the{" "}
+                <span className="text-[#00C896]">experience.</span>
               </h2>
               <p className="mt-7 leading-8 text-[#98A8A0]">
-                The quality of a project is not measured by appearance alone.
-                Understanding the brief, communicating clearly, making
-                thoughtful decisions and delivering a useful result are all
-                important parts of the experience.
+                A website is often one of the first points of contact between
+                a business and its potential customers. That first impression
+                matters, but the experience should not end there. Visitors
+                should be able to understand what a business offers, navigate
+                its information without confusion and identify the next step
+                they need to take.
+              </p>
+              <p className="mt-5 leading-8 text-[#98A8A0]">
+                This is why I approach web development as a combination of
+                communication, structure, design and functionality. The
+                objective is to create digital experiences that represent a
+                business professionally while remaining practical and easy
+                to use. Every decision should support the purpose of the
+                project and the people who will interact with it.
               </p>
             </div>
 
@@ -423,17 +492,24 @@ export default function TestimonialsPage() {
               03 / What guides my work
             </p>
             <h2 className="mt-5 text-4xl font-semibold tracking-tight sm:text-6xl">
-              The principles behind <span className="text-[#00C896]">every project.</span>
+              The principles behind{" "}
+              <span className="text-[#00C896]">every project.</span>
             </h2>
             <p className="mt-6 leading-8 text-[#98A8A0]">
-              A strong client experience starts long before the final website
-              is delivered. These are the principles that guide my approach.
+              Good development is not defined by technology alone. It also
+              requires discipline, thoughtful decision-making and a clear
+              understanding of the people a solution is intended to serve.
+              These principles influence how I approach projects, solve
+              problems and work towards delivering meaningful results.
             </p>
           </div>
 
           <div className="mt-16 grid gap-5 sm:grid-cols-2">
             {principles.map((item) => (
-              <article key={item.number} className="testimonial-card rounded-3xl p-7 sm:p-9">
+              <article
+                key={item.number}
+                className="testimonial-card rounded-3xl p-7 sm:p-9"
+              >
                 <p className="testimonial-number text-xs tracking-[0.2em]">
                   PRINCIPLE / {item.number}
                 </p>
@@ -454,18 +530,25 @@ export default function TestimonialsPage() {
                 04 / Working together
               </p>
               <h2 className="mt-5 text-4xl font-semibold tracking-tight sm:text-6xl">
-                From the first conversation to <span className="text-[#00C896]">the final result.</span>
+                From the first conversation to{" "}
+                <span className="text-[#00C896]">the final result.</span>
               </h2>
               <p className="mt-6 leading-8 text-[#98A8A0]">
-                Every project follows a clear direction. The exact process
-                depends on its scope, but the goal remains the same: a
-                thoughtful and well-executed result.
+                A well-executed project requires more than writing code and
+                publishing a website. It needs a clear process that connects
+                the original idea to a practical final solution. I believe
+                that every stage should have a purpose, with enough
+                communication and planning to keep the work aligned with
+                the agreed expectations.
               </p>
             </div>
 
             <div className="mt-16 grid gap-8 md:grid-cols-2">
               {collaborationStages.map((stage) => (
-                <div key={stage.number} className="flex gap-6 border-t border-[#00C896]/30 pt-7">
+                <div
+                  key={stage.number}
+                  className="flex gap-6 border-t border-[#00C896]/30 pt-7"
+                >
                   <span className="text-sm font-semibold text-[#00C896]">
                     {stage.number}
                   </span>
@@ -492,11 +575,16 @@ export default function TestimonialsPage() {
                 Your project could be next
               </p>
               <h2 className="mx-auto mt-6 max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl">
-                Let&apos;s build something worth <span className="text-[#00C896]">talking about.</span>
+                Let&apos;s build something worth{" "}
+                <span className="text-[#00C896]">talking about.</span>
               </h2>
               <p className="mx-auto mt-6 max-w-xl leading-8 text-[#98A8A0]">
-                Have a business idea, website requirement or digital product
-                in mind? Let&apos;s start with a conversation.
+                Whether you are establishing your business online, improving
+                an existing website or developing a new digital product, the
+                right starting point is a clear conversation. Tell me what
+                you have in mind, what you want to achieve and the challenges
+                you are trying to solve. Together, we can explore a practical
+                direction for bringing the idea to life.
               </p>
 
               <div className="mt-10 flex flex-wrap justify-center gap-4">
@@ -520,7 +608,10 @@ export default function TestimonialsPage() {
         {/* Footer */}
         <footer className="border-t border-white/[0.07] px-6 py-8 lg:px-10">
           <div className="mx-auto flex max-w-7xl flex-col justify-between gap-5 text-sm text-[#98A8A0] sm:flex-row sm:items-center">
-            <Link href="/" className="text-xl font-black tracking-[0.16em] text-white">
+            <Link
+              href="/"
+              className="text-xl font-black tracking-[0.16em] text-white"
+            >
               NUELLY<span className="text-[#00C896]">.</span>
             </Link>
             <p>Building thoughtful digital experiences.</p>

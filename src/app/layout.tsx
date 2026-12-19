@@ -12,10 +12,6 @@ export const metadata: Metadata = {
   description:
     "Sunday Emmanuel Emmanuel — Full-Stack Web Developer creating thoughtful digital experiences through modern web technologies and purposeful design.",
 
-  alternates: {
-    canonical: "/",
-  },
-
   openGraph: {
     title: "NUELLY | Full-Stack Web Developer",
     description:
