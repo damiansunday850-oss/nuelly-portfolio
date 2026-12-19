@@ -1,8 +1,25 @@
 @import "tailwindcss";
 
+/* ========================================
+   NUELLY — MIDNIGHT BLUE & SILVER
+======================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #101B2D;
+  --foreground: #FFFFFF;
+
+  --midnight: #101B2D;
+  --navy: #172943;
+  --blue: #82B4FF;
+  --silver: #E5EDFA;
+
+  --surface: #172943;
+  --surface-light: #1D3452;
+  --muted: #B2C1D5;
+  --border: rgba(160, 195, 240, 0.22);
+
+  --blue-glow: rgba(130, 180, 255, 0.18);
+  --blue-glow-strong: rgba(130, 180, 255, 0.32);
 }
 
 @theme inline {
@@ -12,15 +29,123 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--background);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+}
+
+::selection {
+  background: var(--blue);
+  color: var(--midnight);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ========================================
+   NUELLY — MOTION SYSTEM
+======================================== */
+
+@keyframes nuelly-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes nuelly-glow {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.75;
+    transform: scale(1.08);
+  }
+}
+
+/* Hero entrance */
+
+main > section:first-of-type > div.relative {
+  animation: nuelly-fade-up 1s ease-out both;
+}
+
+/* Hero atmosphere */
+
+main > section:first-of-type > div.pointer-events-none {
+  animation: nuelly-glow 9s ease-in-out infinite;
+}
+
+/* Section entrances */
+
+main > section:not(:first-of-type) {
+  animation: nuelly-fade-up 0.9s ease-out both;
+}
+
+/* Staggered cards */
+
+main article:nth-child(1) {
+  animation: nuelly-fade-up 0.8s ease-out 0.1s both;
+}
+
+main article:nth-child(2) {
+  animation: nuelly-fade-up 0.8s ease-out 0.25s both;
+}
+
+main article:nth-child(3) {
+  animation: nuelly-fade-up 0.8s ease-out 0.4s both;
+}
+
+/* Interactive transitions */
+
+main a,
+main article,
+main button {
+  transition:
+    color 300ms ease,
+    background-color 300ms ease,
+    border-color 300ms ease,
+    transform 300ms ease,
+    box-shadow 300ms ease;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  main *,
+  main *::before,
+  main *::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
