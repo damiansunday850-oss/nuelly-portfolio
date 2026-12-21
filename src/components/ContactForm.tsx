@@ -1,8 +1,15 @@
+
 "use client";
 
 import { useState, type FormEvent } from "react";
 
 type FormStatus = "idle" | "sending" | "success" | "error";
+
+const fieldClassName =
+  "w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-4 text-[var(--foreground)] outline-none placeholder:text-[var(--muted)] transition focus:border-[var(--blue)] focus:ring-2 focus:ring-[var(--blue-glow)]";
+
+const labelClassName =
+  "mb-2 block text-sm font-medium text-[var(--foreground)]";
 
 export default function ContactForm() {
   const [status, setStatus] = useState<FormStatus>("idle");
@@ -53,20 +60,20 @@ export default function ContactForm() {
   }
 
   return (
-    <section className="my-20 border-t border-white/10 pt-16">
+    <section className="my-20 border-t border-[var(--border)] pt-16">
       <div className="mb-10">
-        <p className="mb-4 text-xs font-semibold tracking-[0.25em] text-[#00C896]">
+        <p className="mb-4 text-xs font-semibold tracking-[0.25em] text-[var(--blue)]">
           PROJECT ENQUIRY
         </p>
 
-        <h2 className="text-3xl font-bold text-white md:text-5xl">
+        <h2 className="text-3xl font-bold text-[var(--foreground)] md:text-5xl">
           Tell me about your{" "}
-          <span className="text-[#00C896]">project.</span>
+          <span className="text-[var(--blue)]">project.</span>
         </h2>
 
-        <p className="mt-5 max-w-2xl leading-7 text-white/60">
+        <p className="mt-5 max-w-2xl leading-7 text-[var(--muted)]">
           Have a website idea or a business that needs a stronger online
-          presence? Share a few details below, and I'll get back to you.
+          presence? Share a few details below, and I&apos;ll get back to you.
         </p>
       </div>
 
@@ -78,54 +85,58 @@ export default function ContactForm() {
       >
         <div className="grid gap-6 md:grid-cols-2">
           <div>
-            <label className="mb-2 block text-sm text-white/70">
+            <label htmlFor="contact-name" className={labelClassName}>
               Full name *
             </label>
             <input
+              id="contact-name"
               type="text"
               name="name"
               required
               autoComplete="name"
               placeholder="Your full name"
-              className="w-full rounded-lg border border-white/10 bg-white/[0.04] px-4 py-4 text-white outline-none transition focus:border-[#00C896]"
+              className={fieldClassName}
             />
           </div>
 
           <div>
-            <label className="mb-2 block text-sm text-white/70">
+            <label htmlFor="contact-email" className={labelClassName}>
               Email address *
             </label>
             <input
+              id="contact-email"
               type="email"
               name="email"
               required
               autoComplete="email"
               placeholder="you@example.com"
-              className="w-full rounded-lg border border-white/10 bg-white/[0.04] px-4 py-4 text-white outline-none transition focus:border-[#00C896]"
+              className={fieldClassName}
             />
           </div>
 
           <div>
-            <label className="mb-2 block text-sm text-white/70">
+            <label htmlFor="contact-company" className={labelClassName}>
               Business or company name
             </label>
             <input
+              id="contact-company"
               type="text"
               name="company"
               placeholder="Your business name (optional)"
-              className="w-full rounded-lg border border-white/10 bg-white/[0.04] px-4 py-4 text-white outline-none transition focus:border-[#00C896]"
+              className={fieldClassName}
             />
           </div>
 
           <div>
-            <label className="mb-2 block text-sm text-white/70">
+            <label htmlFor="contact-project-type" className={labelClassName}>
               Type of project *
             </label>
             <select
+              id="contact-project-type"
               name="project_type"
               required
               defaultValue=""
-              className="w-full rounded-lg border border-white/10 bg-[#111816] px-4 py-4 text-white outline-none transition focus:border-[#00C896]"
+              className={fieldClassName}
             >
               <option value="" disabled>
                 Select a project type
@@ -143,13 +154,14 @@ export default function ContactForm() {
           </div>
 
           <div className="md:col-span-2">
-            <label className="mb-2 block text-sm text-white/70">
+            <label htmlFor="contact-budget" className={labelClassName}>
               Estimated budget
             </label>
             <select
+              id="contact-budget"
               name="budget"
               defaultValue=""
-              className="w-full rounded-lg border border-white/10 bg-[#111816] px-4 py-4 text-white outline-none transition focus:border-[#00C896]"
+              className={fieldClassName}
             >
               <option value="" disabled>
                 Select your estimated budget
@@ -170,15 +182,16 @@ export default function ContactForm() {
           </div>
 
           <div className="md:col-span-2">
-            <label className="mb-2 block text-sm text-white/70">
+            <label htmlFor="contact-message" className={labelClassName}>
               Tell me about your project *
             </label>
             <textarea
+              id="contact-message"
               name="message"
               required
               rows={6}
               placeholder="What do you want to build? What should the website achieve?"
-              className="w-full resize-y rounded-lg border border-white/10 bg-white/[0.04] px-4 py-4 text-white outline-none transition focus:border-[#00C896]"
+              className={`${fieldClassName} resize-y`}
             />
           </div>
         </div>
@@ -186,7 +199,7 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="rounded-full bg-[#00C896] px-8 py-4 font-semibold text-[#090D0C] transition hover:bg-[#A5FFE3] disabled:cursor-not-allowed disabled:opacity-60"
+          className="rounded-full bg-[var(--blue)] px-8 py-4 font-semibold text-[var(--background)] transition hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {status === "sending"
             ? "Sending enquiry..."
@@ -196,7 +209,7 @@ export default function ContactForm() {
         </button>
 
         {status === "sending" && (
-          <p role="status" className="text-sm text-white/60">
+          <p role="status" className="text-sm text-[var(--muted)]">
             Sending your enquiry. Please wait...
           </p>
         )}
@@ -205,13 +218,11 @@ export default function ContactForm() {
           <div
             role="status"
             aria-live="polite"
-            className="rounded-lg border border-[#00C896]/30 bg-[#00C896]/10 p-5 text-[#00C896]"
+            className="rounded-lg border border-[var(--blue)]/30 bg-[var(--blue-glow)] p-5 text-[var(--foreground)]"
           >
-            <p className="font-semibold">
-              Enquiry submitted successfully!
-            </p>
-            <p className="mt-1 text-sm">
-              Thank you for reaching out. I'll review your message and get
+            <p className="font-semibold">Enquiry submitted successfully!</p>
+            <p className="mt-1 text-sm text-[var(--muted)]">
+              Thank you for reaching out. I&apos;ll review your message and get
               back to you.
             </p>
           </div>
@@ -221,7 +232,7 @@ export default function ContactForm() {
           <div
             role="alert"
             aria-live="assertive"
-            className="rounded-lg border border-red-500/30 bg-red-500/10 p-5 text-red-400"
+            className="rounded-lg border border-red-500/30 bg-red-500/10 p-5 text-red-500"
           >
             <p className="font-semibold">
               Your enquiry could not be sent.
