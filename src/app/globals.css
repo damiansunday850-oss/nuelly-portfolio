@@ -1,26 +1,64 @@
+
 @import "tailwindcss";
 
 /* ========================================
-   NUELLY — MIDNIGHT BLUE & SILVER
+   NUELLY — DESIGN SYSTEM
+   Default: Midnight Blue & Silver
 ======================================== */
 
 :root {
-  --background: #101B2D;
-  --foreground: #FFFFFF;
+  color-scheme: dark;
 
-  --midnight: #101B2D;
+  --background: #101b2d;
+  --foreground: #f5f7fc;
+
+  --midnight: #101b2d;
   --navy: #172943;
-  --blue: #82B4FF;
-  --silver: #E5EDFA;
+  --blue: #82b4ff;
+  --silver: #e5edfa;
 
   --surface: #172943;
-  --surface-light: #1D3452;
-  --muted: #B2C1D5;
+  --surface-light: #1d3452;
+  --muted: #b2c1d5;
   --border: rgba(160, 195, 240, 0.22);
 
   --blue-glow: rgba(130, 180, 255, 0.18);
   --blue-glow-strong: rgba(130, 180, 255, 0.32);
+
+  --navbar: rgba(16, 27, 45, 0.88);
+  --shadow: rgba(0, 0, 0, 0.2);
 }
+
+/* ========================================
+   LIGHT THEME
+======================================== */
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --background: #f5f6f8;
+  --foreground: #17243a;
+
+  --midnight: #f5f6f8;
+  --navy: #e9edf3;
+  --blue: #2867b2;
+  --silver: #24344d;
+
+  --surface: #ffffff;
+  --surface-light: #edf1f6;
+  --muted: #64748b;
+  --border: rgba(23, 36, 58, 0.13);
+
+  --blue-glow: rgba(40, 103, 178, 0.08);
+  --blue-glow-strong: rgba(40, 103, 178, 0.15);
+
+  --navbar: rgba(245, 246, 248, 0.9);
+  --shadow: rgba(23, 36, 58, 0.08);
+}
+
+/* ========================================
+   TAILWIND THEME TOKENS
+======================================== */
 
 @theme inline {
   --color-background: var(--background);
@@ -28,6 +66,10 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
+
+/* ========================================
+   GLOBAL BASE
+======================================== */
 
 * {
   box-sizing: border-box;
@@ -39,11 +81,14 @@ html {
 }
 
 body {
+  min-height: 100vh;
+  margin: 0;
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
-  margin: 0;
-  min-height: 100vh;
+  transition:
+    background-color 250ms ease,
+    color 250ms ease;
 }
 
 ::selection {
@@ -66,13 +111,34 @@ a {
 }
 
 /* ========================================
-   NUELLY — MOTION SYSTEM
+   SHARED THEME TRANSITIONS
+======================================== */
+
+body,
+header,
+nav,
+section,
+article,
+footer,
+button,
+input,
+textarea,
+select {
+  transition:
+    background-color 250ms ease,
+    border-color 250ms ease,
+    color 250ms ease,
+    box-shadow 250ms ease;
+}
+
+/* ========================================
+   MOTION SYSTEM
 ======================================== */
 
 @keyframes nuelly-fade-up {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(20px);
   }
 
   to {
@@ -82,7 +148,8 @@ a {
 }
 
 @keyframes nuelly-glow {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 0.4;
     transform: scale(1);
   }
@@ -93,59 +160,32 @@ a {
   }
 }
 
-/* Hero entrance */
+/* Use these classes only where animation is intentional. */
 
-main > section:first-of-type > div.relative {
-  animation: nuelly-fade-up 1s ease-out both;
+.nuelly-fade-up {
+  animation: nuelly-fade-up 700ms ease-out both;
 }
 
-/* Hero atmosphere */
-
-main > section:first-of-type > div.pointer-events-none {
+.nuelly-glow {
   animation: nuelly-glow 9s ease-in-out infinite;
 }
 
-/* Section entrances */
+/* ========================================
+   ACCESSIBILITY
+======================================== */
 
-main > section:not(:first-of-type) {
-  animation: nuelly-fade-up 0.9s ease-out both;
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
 }
-
-/* Staggered cards */
-
-main article:nth-child(1) {
-  animation: nuelly-fade-up 0.8s ease-out 0.1s both;
-}
-
-main article:nth-child(2) {
-  animation: nuelly-fade-up 0.8s ease-out 0.25s both;
-}
-
-main article:nth-child(3) {
-  animation: nuelly-fade-up 0.8s ease-out 0.4s both;
-}
-
-/* Interactive transitions */
-
-main a,
-main article,
-main button {
-  transition:
-    color 300ms ease,
-    background-color 300ms ease,
-    border-color 300ms ease,
-    transform 300ms ease,
-    box-shadow 300ms ease;
-}
-
-/* Accessibility */
 
 @media (prefers-reduced-motion: reduce) {
-  main *,
-  main *::before,
-  main *::after {
-    animation: none !important;
+  *,
+  *::before,
+  *::after {
     scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
